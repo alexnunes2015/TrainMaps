@@ -1,0 +1,32 @@
+{
+  "name": "trainmaps-porto-aveiro",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android",
+    "android:prepare": "npm run build && npm run cap:sync",
+    "android:setup-signing": "bash scripts/android-setup-signing.sh",
+    "android:apk:debug": "bash scripts/android-build-debug.sh",
+    "android:apk:release": "bash scripts/android-build-release.sh apk",
+    "android:aab:release": "bash scripts/android-build-release.sh aab"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.1.0",
+    "@capacitor/cli": "^7.1.0",
+    "@capacitor/core": "^7.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.11"
+  }
+}

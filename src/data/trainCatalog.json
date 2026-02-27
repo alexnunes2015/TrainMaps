@@ -1,0 +1,2049 @@
+{
+  "trains": [
+    {
+      "id": "cp3400",
+      "name": "CP3400",
+      "operator": "CP Urbanos do Porto",
+      "serviceTypes": [
+        "urban"
+      ],
+      "formationType": "automotora",
+      "hasLocomotive": false,
+      "composition": {
+        "locomotiveCount": 0,
+        "motorCarCount": 4,
+        "coachCount": 0
+      },
+      "stopRailwayTypes": [
+        "station",
+        "halt"
+      ],
+      "stopStations": [],
+      "maxSpeedKmh": 140,
+      "operationalMaxSpeedKmh": 140,
+      "powerNotches": 5,
+      "brakeNotches": 8,
+      "carriageCount": 4,
+      "carriageSpacingMeters": 13,
+      "colors": {
+        "body": "#f59e0b",
+        "locomotive": "#d97706",
+        "border": "#7c2d12"
+      },
+      "characteristics": [
+        "UQE serie 3400",
+        "Servicos suburbanos",
+        "Aceleracao elevada"
+      ]
+    },
+    {
+      "id": "cp2240",
+      "name": "CP2240",
+      "operator": "CP Urbanos de Lisboa",
+      "serviceTypes": [
+        "urban",
+        "regional",
+        "interregional",
+        "intercidades"
+      ],
+      "formationType": "automotora",
+      "hasLocomotive": false,
+      "composition": {
+        "locomotiveCount": 0,
+        "motorCarCount": 3,
+        "coachCount": 0
+      },
+      "stopRailwayTypes": [
+        "station",
+        "halt"
+      ],
+      "stopStations": [],
+      "maxSpeedKmh": 120,
+      "operationalMaxSpeedKmh": 120,
+      "powerNotches": 5,
+      "brakeNotches": 8,
+      "carriageCount": 3,
+      "carriageSpacingMeters": 13,
+      "colors": {
+        "body": "#ef4444",
+        "locomotive": "#dc2626",
+        "border": "#7f1d1d"
+      },
+      "characteristics": [
+        "UQE serie 2240",
+        "Urbanos Lisboa",
+        "Tambem usada em Regional/InterRegional e pontualmente IC"
+      ]
+    },
+    {
+      "id": "cp2300",
+      "name": "CP2300/2400",
+      "operator": "CP Urbanos de Lisboa",
+      "serviceTypes": [
+        "urban"
+      ],
+      "formationType": "automotora",
+      "hasLocomotive": false,
+      "composition": {
+        "locomotiveCount": 0,
+        "motorCarCount": 3,
+        "coachCount": 0
+      },
+      "stopRailwayTypes": [
+        "station",
+        "halt"
+      ],
+      "stopStations": [],
+      "maxSpeedKmh": 120,
+      "operationalMaxSpeedKmh": 120,
+      "powerNotches": 5,
+      "brakeNotches": 8,
+      "carriageCount": 3,
+      "carriageSpacingMeters": 13,
+      "colors": {
+        "body": "#e5e7eb",
+        "locomotive": "#dc2626",
+        "border": "#7f1d1d"
+      },
+      "characteristics": [
+        "UQE serie 2300/2400",
+        "Urbanos de Lisboa (real)",
+        "Unidade usada na Linha de Sintra (CP Urbanos de Lisboa)"
+      ]
+    },
+    {
+      "id": "cp0450",
+      "name": "CP0450",
+      "operator": "CP Regional",
+      "serviceTypes": [
+        "regional"
+      ],
+      "formationType": "automotora",
+      "hasLocomotive": false,
+      "composition": {
+        "locomotiveCount": 0,
+        "motorCarCount": 3,
+        "coachCount": 0
+      },
+      "stopRailwayTypes": [
+        "station",
+        "halt"
+      ],
+      "stopStations": [],
+      "maxSpeedKmh": 120,
+      "operationalMaxSpeedKmh": 120,
+      "powerNotches": 5,
+      "brakeNotches": 8,
+      "carriageCount": 3,
+      "carriageSpacingMeters": 14,
+      "colors": {
+        "body": "#f97316",
+        "locomotive": "#ea580c",
+        "border": "#7c2d12"
+      },
+      "characteristics": [
+        "Automotora diesel serie 0450",
+        "Linhas nao eletrificadas",
+        "Regional"
+      ]
+    },
+    {
+      "id": "cp2200",
+      "name": "CP2200",
+      "operator": "CP Regional",
+      "serviceTypes": [
+        "regional"
+      ],
+      "formationType": "automotora",
+      "hasLocomotive": false,
+      "composition": {
+        "locomotiveCount": 0,
+        "motorCarCount": 2,
+        "coachCount": 0
+      },
+      "stopRailwayTypes": [
+        "station",
+        "halt"
+      ],
+      "stopStations": [],
+      "maxSpeedKmh": 120,
+      "operationalMaxSpeedKmh": 120,
+      "powerNotches": 5,
+      "brakeNotches": 8,
+      "carriageCount": 2,
+      "carriageSpacingMeters": 14,
+      "colors": {
+        "body": "#f3f4f6",
+        "locomotive": "#ef4444",
+        "border": "#7f1d1d"
+      },
+      "characteristics": [
+        "Automotora diesel serie 2200",
+        "Servicos regionais",
+        "Linhas nao eletrificadas"
+      ]
+    },
+    {
+      "id": "fertagus3500",
+      "name": "Fertagus 3500",
+      "operator": "Fertagus",
+      "serviceTypes": [
+        "suburban"
+      ],
+      "formationType": "automotora",
+      "hasLocomotive": false,
+      "composition": {
+        "locomotiveCount": 0,
+        "motorCarCount": 4,
+        "coachCount": 0
+      },
+      "stopRailwayTypes": [
+        "station",
+        "halt"
+      ],
+      "stopStations": [],
+      "maxSpeedKmh": 140,
+      "operationalMaxSpeedKmh": 140,
+      "powerNotches": 5,
+      "brakeNotches": 8,
+      "carriageCount": 4,
+      "carriageSpacingMeters": 13,
+      "colors": {
+        "body": "#ef4444",
+        "locomotive": "#b91c1c",
+        "border": "#7f1d1d"
+      },
+      "characteristics": [
+        "Suburbano do Sado",
+        "Travessia Ponte 25 de Abril",
+        "Servico pendular"
+      ]
+    },
+    {
+      "id": "celta-internacional",
+      "name": "Celta Internacional",
+      "operator": "CP + Renfe",
+      "serviceTypes": [
+        "international"
+      ],
+      "formationType": "automotora",
+      "hasLocomotive": false,
+      "composition": {
+        "locomotiveCount": 0,
+        "motorCarCount": 2,
+        "coachCount": 0
+      },
+      "stopRailwayTypes": [
+        "station"
+      ],
+      "stopStations": [
+        "Porto Campanha",
+        "Nine",
+        "Viana do Castelo",
+        "Valenca",
+        "Vigo Guixar"
+      ],
+      "maxSpeedKmh": 140,
+      "operationalMaxSpeedKmh": 140,
+      "powerNotches": 5,
+      "brakeNotches": 8,
+      "carriageCount": 2,
+      "carriageSpacingMeters": 14,
+      "colors": {
+        "body": "#e5e7eb",
+        "locomotive": "#2563eb",
+        "border": "#1e3a8a"
+      },
+      "characteristics": [
+        "Servico internacional",
+        "Porto - Vigo",
+        "Paragens limitadas"
+      ]
+    },
+    {
+      "id": "alpha-pendular",
+      "name": "Alpha Pendular (CP4000)",
+      "operator": "CP Longo Curso",
+      "serviceTypes": [
+        "alpha"
+      ],
+      "formationType": "automotora",
+      "hasLocomotive": false,
+      "composition": {
+        "locomotiveCount": 0,
+        "motorCarCount": 6,
+        "coachCount": 0
+      },
+      "stopRailwayTypes": [
+        "station"
+      ],
+      "stopStations": [
+        "Braga",
+        "Porto Campanha",
+        "Aveiro",
+        "Coimbra-B",
+        "Pombal",
+        "Lisboa Oriente",
+        "Lisboa Santa Apolonia",
+        "Albufeira-Ferreiras",
+        "Tunes",
+        "Faro"
+      ],
+      "maxSpeedKmh": 220,
+      "operationalMaxSpeedKmh": 220,
+      "powerNotches": 5,
+      "brakeNotches": 8,
+      "carriageCount": 6,
+      "carriageSpacingMeters": 14,
+      "colors": {
+        "body": "#e5e7eb",
+        "locomotive": "#9ca3af",
+        "border": "#b91c1c"
+      },
+      "characteristics": [
+        "Pendulacao ativa",
+        "Longo curso",
+        "Servico Alfa Pendular"
+      ]
+    },
+    {
+      "id": "captrain-euro4000",
+      "name": "Captrain Euro 4000 (Mercadorias)",
+      "operator": "Captrain Portugal",
+      "serviceTypes": [
+        "freight"
+      ],
+      "formationType": "locomotiva",
+      "hasLocomotive": true,
+      "composition": {
+        "locomotiveCount": 1,
+        "motorCarCount": 0,
+        "coachCount": 12
+      },
+      "stopRailwayTypes": [
+        "station"
+      ],
+      "stopStations": [
+        "Sines",
+        "Entroncamento",
+        "Aveiro",
+        "Leixoes",
+        "Poceirao",
+        "Setubal"
+      ],
+      "maxSpeedKmh": 120,
+      "operationalMaxSpeedKmh": 120,
+      "powerNotches": 5,
+      "brakeNotches": 8,
+      "carriageCount": 13,
+      "carriageSpacingMeters": 15,
+      "colors": {
+        "body": "#d1d5db",
+        "locomotive": "#65a30d",
+        "border": "#1f2937"
+      },
+      "characteristics": [
+        "Locomotiva diesel-eletrica Euro 4000",
+        "Mercadorias",
+        "Operador Captrain Portugal"
+      ]
+    },
+    {
+      "id": "cp1400",
+      "name": "CP1400",
+      "operator": "CP (classico / manobras)",
+      "serviceTypes": [
+        "regional",
+        "freight"
+      ],
+      "formationType": "locomotiva",
+      "hasLocomotive": true,
+      "composition": {
+        "locomotiveCount": 1,
+        "motorCarCount": 0,
+        "coachCount": 3
+      },
+      "stopRailwayTypes": [
+        "station",
+        "halt"
+      ],
+      "stopStations": [
+        "Porto Campanha",
+        "Ermesinde",
+        "Aveiro",
+        "Ovar",
+        "Leixoes",
+        "Contumil",
+        "Entroncamento"
+      ],
+      "maxSpeedKmh": 105,
+      "operationalMaxSpeedKmh": 105,
+      "powerNotches": 5,
+      "brakeNotches": 8,
+      "carriageCount": 4,
+      "carriageSpacingMeters": 15,
+      "colors": {
+        "body": "#ea580c",
+        "locomotive": "#c2410c",
+        "border": "#3f2a1d"
+      },
+      "characteristics": [
+        "Locomotiva diesel serie 1400",
+        "Manobras e servicos curtos",
+        "Composicao rebocada classica"
+      ]
+    },
+    {
+      "id": "cp5600-ic",
+      "name": "Intercidades (CP5600)",
+      "operator": "CP Longo Curso",
+      "serviceTypes": [
+        "intercidades"
+      ],
+      "formationType": "locomotiva",
+      "hasLocomotive": true,
+      "composition": {
+        "locomotiveCount": 1,
+        "motorCarCount": 0,
+        "coachCount": 5
+      },
+      "stopRailwayTypes": [
+        "station"
+      ],
+      "stopStations": [
+        "Porto Campanha",
+        "Vila Nova de Gaia-Devesas",
+        "Aveiro",
+        "Coimbra-B",
+        "Pombal",
+        "Entroncamento",
+        "Lisboa Santa Apolonia",
+        "Lisboa Oriente",
+        "Faro",
+        "Tavira",
+        "Vila Real de Santo Antonio",
+        "Grandola",
+        "Pinhal Novo",
+        "Vendas Novas",
+        "Evora",
+        "Funcheira",
+        "Beja",
+        "Abrantes",
+        "Castelo Branco",
+        "Fundao",
+        "Covilha",
+        "Guarda",
+        "Santarem",
+        "Tomar",
+        "Leiria",
+        "Pocinho"
+      ],
+      "maxSpeedKmh": 220,
+      "operationalMaxSpeedKmh": 200,
+      "powerNotches": 5,
+      "brakeNotches": 8,
+      "carriageCount": 6,
+      "carriageSpacingMeters": 14,
+      "colors": {
+        "body": "#e5e7eb",
+        "locomotive": "#dc2626",
+        "border": "#7f1d1d"
+      },
+      "characteristics": [
+        "Locomotiva serie 5600",
+        "Servico Intercidades",
+        "Composicao rebocada"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "urban-aveiro-porto-sb",
+      "name": "Urbano Aveiro - Porto Campanha",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp3400"
+      ],
+      "from": "Aveiro",
+      "to": "Porto Campanha",
+      "via": [
+        "Ovar"
+      ],
+      "stops": [
+        "Aveiro",
+        "Cacia",
+        "Estarreja",
+        "Ovar",
+        "Esmoriz",
+        "Espinho",
+        "Granja",
+        "Valadares",
+        "Vila Nova de Gaia-Devesas",
+        "General Torres",
+        "Porto Campanha"
+      ],
+      "bbox": {
+        "south": 40.55,
+        "west": -8.95,
+        "north": 41.35,
+        "east": -8.4
+      }
+    },
+    {
+      "id": "urban-porto-campanha-ovar-allstops",
+      "name": "Urbano Porto Campanha - Ovar (todas)",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp3400"
+      ],
+      "from": "Porto Campanha",
+      "to": "Ovar",
+      "stops": [
+        "Porto Campanha",
+        "General Torres",
+        "Vila Nova de Gaia-Devesas",
+        "Coimbroes",
+        "Madalena",
+        "Valadares",
+        "Francelos",
+        "Miramar",
+        "Aguda",
+        "Granja",
+        "Espinho",
+        "Silvalde",
+        "Paramos",
+        "Esmoriz",
+        "Cortegaca",
+        "Carvalheira-Maceda",
+        "Ovar"
+      ],
+      "bbox": {
+        "south": 40.93,
+        "west": -8.75,
+        "north": 41.35,
+        "east": -8.4
+      }
+    },
+    {
+      "id": "urban-porto-campanha-porto-sb",
+      "name": "Urbano Porto Campanha - Porto Sao Bento",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp3400"
+      ],
+      "from": "Porto Campanha",
+      "to": "Porto Sao Bento",
+      "bbox": {
+        "south": 41.125,
+        "west": -8.64,
+        "north": 41.17,
+        "east": -8.57
+      }
+    },
+    {
+      "id": "urban-guimaraes-porto-sb",
+      "name": "Urbano Guimaraes - Porto Sao Bento",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp3400"
+      ],
+      "from": "Guimaraes",
+      "to": "Porto Sao Bento",
+      "bbox": {
+        "south": 41,
+        "west": -8.8,
+        "north": 41.5,
+        "east": -8.15
+      }
+    },
+    {
+      "id": "urban-braga-porto-sb",
+      "name": "Urbano Braga - Porto Sao Bento",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp3400"
+      ],
+      "from": "Braga",
+      "to": "Porto Sao Bento",
+      "bbox": {
+        "south": 41.05,
+        "west": -8.85,
+        "north": 41.65,
+        "east": -8.25
+      }
+    },
+    {
+      "id": "urban-marco-porto-sb",
+      "name": "Urbano Marco de Canaveses - Porto Sao Bento",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp3400"
+      ],
+      "from": "Marco de Canaveses",
+      "to": "Porto Sao Bento",
+      "bbox": {
+        "south": 41,
+        "west": -8.8,
+        "north": 41.35,
+        "east": -8
+      }
+    },
+    {
+      "id": "urban-sintra-lisboa-rossio",
+      "name": "Urbano Sintra - Lisboa Rossio",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp2240",
+        "cp2300"
+      ],
+      "consistCarriageCount": 6,
+      "from": "Sintra",
+      "to": "Rossio",
+      "bbox": {
+        "south": 38.7,
+        "west": -9.45,
+        "north": 38.9,
+        "east": -9.1
+      }
+    },
+    {
+      "id": "urban-sintra-lisboa-oriente",
+      "name": "Urbano Sintra - Lisboa Oriente",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp2240",
+        "cp2300"
+      ],
+      "consistCarriageCount": 6,
+      "from": "Sintra",
+      "to": "Lisboa Oriente",
+      "bbox": {
+        "south": 38.7,
+        "west": -9.45,
+        "north": 38.9,
+        "east": -9.05
+      }
+    },
+    {
+      "id": "urban-cascais-cais-do-sodre",
+      "name": "Urbano Cascais - Cais do Sodre",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp2240"
+      ],
+      "from": "Cascais",
+      "to": "Cais do Sodre",
+      "bbox": {
+        "south": 38.65,
+        "west": -9.45,
+        "north": 38.75,
+        "east": -9.13
+      }
+    },
+    {
+      "id": "urban-azambuja-santa-apolonia",
+      "name": "Urbano Azambuja - Lisboa Santa Apolonia",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp2240"
+      ],
+      "from": "Azambuja",
+      "to": "Lisboa Santa Apolonia",
+      "bbox": {
+        "south": 38.65,
+        "west": -9.3,
+        "north": 39.15,
+        "east": -8.85
+      }
+    },
+    {
+      "id": "urban-castanheira-oriente",
+      "name": "Urbano Castanheira do Ribatejo - Lisboa Oriente",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp2240"
+      ],
+      "from": "Castanheira do Ribatejo",
+      "to": "Lisboa Oriente",
+      "bbox": {
+        "south": 38.73,
+        "west": -9.25,
+        "north": 39,
+        "east": -8.95
+      }
+    },
+    {
+      "id": "suburban-setubal-roma-areeiro",
+      "name": "Suburbano Setubal - Lisboa Roma-Areeiro",
+      "serviceType": "suburban",
+      "allowedTrainIds": [
+        "fertagus3500"
+      ],
+      "from": "Setubal",
+      "to": "Roma-Areeiro",
+      "bbox": {
+        "south": 38.45,
+        "west": -9.35,
+        "north": 38.83,
+        "east": -8.8
+      }
+    },
+    {
+      "id": "suburban-coina-roma-areeiro",
+      "name": "Suburbano Coina - Lisboa Roma-Areeiro",
+      "serviceType": "suburban",
+      "allowedTrainIds": [
+        "fertagus3500"
+      ],
+      "from": "Coina",
+      "to": "Roma-Areeiro",
+      "bbox": {
+        "south": 38.55,
+        "west": -9.35,
+        "north": 38.83,
+        "east": -8.95
+      }
+    },
+    {
+      "id": "regional-porto-viana",
+      "name": "Regional Porto Campanha - Viana do Castelo",
+      "serviceType": "regional",
+      "allowedTrainIds": [],
+      "from": "Porto Campanha",
+      "to": "Viana do Castelo",
+      "bbox": {
+        "south": 41.1,
+        "west": -8.9,
+        "north": 41.9,
+        "east": -8.35
+      }
+    },
+    {
+      "id": "regional-viana-valenca",
+      "name": "Regional Viana do Castelo - Valenca",
+      "serviceType": "regional",
+      "allowedTrainIds": [],
+      "from": "Viana do Castelo",
+      "to": "Valenca",
+      "bbox": {
+        "south": 41.55,
+        "west": -8.9,
+        "north": 42.05,
+        "east": -8.4
+      }
+    },
+    {
+      "id": "regional-porto-regua",
+      "name": "Regional Porto Campanha - Regua",
+      "serviceType": "regional",
+      "allowedTrainIds": [],
+      "from": "Porto Campanha",
+      "to": "Regua",
+      "bbox": {
+        "south": 41.1,
+        "west": -8.8,
+        "north": 41.35,
+        "east": -7.6
+      }
+    },
+    {
+      "id": "regional-regua-pocinho",
+      "name": "Regional Regua - Pocinho",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp0450"
+      ],
+      "from": "Regua",
+      "to": "Pocinho",
+      "bbox": {
+        "south": 41.05,
+        "west": -7.8,
+        "north": 41.35,
+        "east": -6.85
+      }
+    },
+    {
+      "id": "regional-coimbra-figueira",
+      "name": "Regional Coimbra-B - Figueira da Foz",
+      "serviceType": "regional",
+      "allowedTrainIds": [],
+      "from": "Coimbra-B",
+      "to": "Figueira da Foz",
+      "bbox": {
+        "south": 40.05,
+        "west": -8.95,
+        "north": 40.3,
+        "east": -8.65
+      }
+    },
+    {
+      "id": "regional-lisboa-caldas",
+      "name": "Regional Lisboa Santa Apolonia - Caldas da Rainha",
+      "serviceType": "regional",
+      "allowedTrainIds": [],
+      "from": "Lisboa Santa Apolonia",
+      "to": "Caldas da Rainha",
+      "bbox": {
+        "south": 38.65,
+        "west": -9.35,
+        "north": 39.5,
+        "east": -8.9
+      }
+    },
+    {
+      "id": "regional-caldas-leiria",
+      "name": "Regional Caldas da Rainha - Leiria",
+      "serviceType": "regional",
+      "allowedTrainIds": [],
+      "from": "Caldas da Rainha",
+      "to": "Leiria",
+      "bbox": {
+        "south": 39.4,
+        "west": -9.1,
+        "north": 39.85,
+        "east": -8.9
+      }
+    },
+    {
+      "id": "regional-faro-lagos",
+      "name": "Regional Faro - Lagos",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp0450",
+        "cp2200"
+      ],
+      "from": "Faro",
+      "to": "Lagos",
+      "bbox": {
+        "south": 37.05,
+        "west": -8.75,
+        "north": 37.2,
+        "east": -7.95
+      }
+    },
+    {
+      "id": "regional-faro-vrsa",
+      "name": "Regional Faro - Vila Real de Santo Antonio",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp0450",
+        "cp2200"
+      ],
+      "from": "Faro",
+      "to": "Vila Real de Santo Antonio",
+      "bbox": {
+        "south": 36.95,
+        "west": -8.05,
+        "north": 37.25,
+        "east": -7.4
+      }
+    },
+    {
+      "id": "regional-vrsa-lagos",
+      "name": "Regional Vila Real de Santo Antonio - Lagos",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp0450",
+        "cp2200"
+      ],
+      "from": "Vila Real de Santo Antonio",
+      "to": "Lagos",
+      "bbox": {
+        "south": 36.95,
+        "west": -8.75,
+        "north": 37.25,
+        "east": -7.4
+      }
+    },
+    {
+      "id": "regional-evora-beja",
+      "name": "Regional Evora - Beja",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp0450",
+        "cp2200"
+      ],
+      "from": "Evora",
+      "to": "Beja",
+      "bbox": {
+        "south": 37.95,
+        "west": -8.1,
+        "north": 38.65,
+        "east": -7.65
+      }
+    },
+    {
+      "id": "interregional-porto-valenca",
+      "name": "InterRegional Porto Campanha - Valenca",
+      "serviceType": "interregional",
+      "allowedTrainIds": [],
+      "from": "Porto Campanha",
+      "to": "Valenca",
+      "bbox": {
+        "south": 41.1,
+        "west": -8.9,
+        "north": 42.05,
+        "east": -8.35
+      }
+    },
+    {
+      "id": "interregional-lisboa-tomar",
+      "name": "InterRegional Lisboa Santa Apolonia - Tomar",
+      "serviceType": "interregional",
+      "allowedTrainIds": [],
+      "from": "Lisboa Santa Apolonia",
+      "to": "Tomar",
+      "bbox": {
+        "south": 38.65,
+        "west": -9.35,
+        "north": 39.75,
+        "east": -8.35
+      }
+    },
+    {
+      "id": "interregional-coimbra-valenca",
+      "name": "InterRegional Coimbra-B - Valenca",
+      "serviceType": "interregional",
+      "allowedTrainIds": [],
+      "from": "Coimbra-B",
+      "to": "Valenca",
+      "bbox": {
+        "south": 40.15,
+        "west": -8.9,
+        "north": 42.05,
+        "east": -8.35
+      }
+    },
+    {
+      "id": "interregional-coimbra-guarda",
+      "name": "InterRegional Coimbra-B - Guarda",
+      "serviceType": "interregional",
+      "allowedTrainIds": [],
+      "from": "Coimbra-B",
+      "to": "Guarda",
+      "bbox": {
+        "south": 40.15,
+        "west": -8.9,
+        "north": 41,
+        "east": -7.2
+      }
+    },
+    {
+      "id": "interregional-caldas-coimbra",
+      "name": "InterRegional Caldas da Rainha - Coimbra-B",
+      "serviceType": "interregional",
+      "allowedTrainIds": [],
+      "from": "Caldas da Rainha",
+      "to": "Coimbra-B",
+      "bbox": {
+        "south": 39.4,
+        "west": -9.1,
+        "north": 40.25,
+        "east": -8.7
+      }
+    },
+    {
+      "id": "ap-braga-lisboa-oriente",
+      "name": "AP Braga - Lisboa Oriente",
+      "serviceType": "alpha",
+      "allowedTrainIds": [
+        "alpha-pendular"
+      ],
+      "from": "Braga",
+      "to": "Lisboa Oriente",
+      "stops": [
+        "Braga",
+        "Porto Campanha",
+        "Aveiro",
+        "Coimbra-B",
+        "Lisboa Oriente"
+      ],
+      "bbox": {
+        "south": 38.6,
+        "west": -9.3,
+        "north": 41.65,
+        "east": -8.1
+      }
+    },
+    {
+      "id": "ap-porto-campanha-lisboa-oriente",
+      "name": "AP Porto Campanha - Lisboa Oriente",
+      "serviceType": "alpha",
+      "allowedTrainIds": [
+        "alpha-pendular"
+      ],
+      "from": "Porto Campanha",
+      "to": "Lisboa Oriente",
+      "stops": [
+        "Porto Campanha",
+        "Aveiro",
+        "Coimbra-B",
+        "Lisboa Oriente"
+      ],
+      "bbox": {
+        "south": 38.6,
+        "west": -9.3,
+        "north": 41.25,
+        "east": -8.4
+      }
+    },
+    {
+      "id": "ap-lisboa-oriente-faro",
+      "name": "AP Lisboa Oriente - Faro",
+      "serviceType": "alpha",
+      "allowedTrainIds": [
+        "alpha-pendular"
+      ],
+      "from": "Lisboa Oriente",
+      "to": "Faro",
+      "stops": [
+        "Lisboa Oriente",
+        "Albufeira-Ferreiras",
+        "Tunes",
+        "Faro"
+      ],
+      "bbox": {
+        "south": 36.95,
+        "west": -9.3,
+        "north": 38.9,
+        "east": -7.45
+      }
+    },
+    {
+      "id": "ap-porto-campanha-faro",
+      "name": "AP Porto Campanha - Faro",
+      "serviceType": "alpha",
+      "allowedTrainIds": [
+        "alpha-pendular"
+      ],
+      "from": "Porto Campanha",
+      "to": "Faro",
+      "stops": [
+        "Porto Campanha",
+        "Aveiro",
+        "Coimbra-B",
+        "Lisboa Oriente",
+        "Albufeira-Ferreiras",
+        "Tunes",
+        "Faro"
+      ],
+      "bbox": {
+        "south": 36.95,
+        "west": -9.3,
+        "north": 41.25,
+        "east": -7.45
+      }
+    },
+    {
+      "id": "ic-porto-campanha-lisboa-sta-apolonia",
+      "name": "IC Porto Campanha - Lisboa Santa Apolonia",
+      "serviceType": "intercidades",
+      "allowedTrainIds": [
+        "cp5600-ic"
+      ],
+      "from": "Porto Campanha",
+      "to": "Lisboa Santa Apolonia",
+      "stops": [
+        "Porto Campanha",
+        "Vila Nova de Gaia-Devesas",
+        "Aveiro",
+        "Coimbra-B",
+        "Pombal",
+        "Entroncamento",
+        "Lisboa Santa Apolonia"
+      ],
+      "bbox": {
+        "south": 38.67,
+        "west": -9.3,
+        "north": 41.25,
+        "east": -8.4
+      }
+    },
+    {
+      "id": "ic-faro-lisboa-oriente",
+      "name": "IC Faro - Lisboa Oriente",
+      "serviceType": "intercidades",
+      "allowedTrainIds": [
+        "cp5600-ic"
+      ],
+      "from": "Faro",
+      "to": "Lisboa Oriente",
+      "stops": [
+        "Faro",
+        "Albufeira-Ferreiras",
+        "Tunes",
+        "Grandola",
+        "Pinhal Novo",
+        "Lisboa Oriente"
+      ],
+      "bbox": {
+        "south": 36.95,
+        "west": -9.3,
+        "north": 38.9,
+        "east": -7.45
+      }
+    },
+    {
+      "id": "ic-lisboa-santa-apolonia-faro",
+      "name": "IC Lisboa Santa Apolonia - Faro",
+      "serviceType": "intercidades",
+      "allowedTrainIds": [
+        "cp5600-ic"
+      ],
+      "from": "Lisboa Santa Apolonia",
+      "to": "Faro",
+      "stops": [
+        "Lisboa Santa Apolonia",
+        "Pinhal Novo",
+        "Grandola",
+        "Tunes",
+        "Albufeira-Ferreiras",
+        "Faro"
+      ],
+      "bbox": {
+        "south": 36.95,
+        "west": -9.3,
+        "north": 38.85,
+        "east": -7.45
+      }
+    },
+    {
+      "id": "ic-lisboa-santa-apolonia-lagos",
+      "name": "IC Lisboa Santa Apolonia - Lagos",
+      "serviceType": "intercidades",
+      "allowedTrainIds": [
+        "cp5600-ic"
+      ],
+      "from": "Lisboa Santa Apolonia",
+      "to": "Lagos",
+      "stops": [
+        "Lisboa Santa Apolonia",
+        "Pinhal Novo",
+        "Grandola",
+        "Tunes",
+        "Albufeira-Ferreiras",
+        "Faro",
+        "Lagos"
+      ],
+      "bbox": {
+        "south": 37.05,
+        "west": -8.75,
+        "north": 38.85,
+        "east": -7.45
+      }
+    },
+    {
+      "id": "ic-lisboa-oriente-evora",
+      "name": "IC Lisboa Oriente - Evora",
+      "serviceType": "intercidades",
+      "allowedTrainIds": [
+        "cp5600-ic"
+      ],
+      "from": "Lisboa Oriente",
+      "to": "Evora",
+      "stops": [
+        "Lisboa Oriente",
+        "Pinhal Novo",
+        "Vendas Novas",
+        "Evora"
+      ],
+      "bbox": {
+        "south": 38.35,
+        "west": -9.3,
+        "north": 38.9,
+        "east": -7.65
+      }
+    },
+    {
+      "id": "ic-lisboa-oriente-beja",
+      "name": "IC Lisboa Oriente - Beja",
+      "serviceType": "intercidades",
+      "allowedTrainIds": [
+        "cp5600-ic"
+      ],
+      "from": "Lisboa Oriente",
+      "to": "Beja",
+      "stops": [
+        "Lisboa Oriente",
+        "Pinhal Novo",
+        "Grandola",
+        "Funcheira",
+        "Beja"
+      ],
+      "bbox": {
+        "south": 37.95,
+        "west": -9.3,
+        "north": 38.9,
+        "east": -7.65
+      }
+    },
+    {
+      "id": "ic-lisboa-santa-apolonia-guarda",
+      "name": "IC Lisboa Santa Apolonia - Guarda",
+      "serviceType": "intercidades",
+      "allowedTrainIds": [
+        "cp5600-ic"
+      ],
+      "from": "Lisboa Santa Apolonia",
+      "to": "Guarda",
+      "stops": [
+        "Lisboa Santa Apolonia",
+        "Entroncamento",
+        "Abrantes",
+        "Castelo Branco",
+        "Fundao",
+        "Covilha",
+        "Guarda"
+      ],
+      "bbox": {
+        "south": 38.65,
+        "west": -9.3,
+        "north": 41,
+        "east": -7
+      }
+    },
+    {
+      "id": "ic-lisboa-santa-apolonia-covilha",
+      "name": "IC Lisboa Santa Apolonia - Covilha",
+      "serviceType": "intercidades",
+      "allowedTrainIds": [
+        "cp5600-ic"
+      ],
+      "from": "Lisboa Santa Apolonia",
+      "to": "Covilha",
+      "stops": [
+        "Lisboa Santa Apolonia",
+        "Entroncamento",
+        "Abrantes",
+        "Castelo Branco",
+        "Fundao",
+        "Covilha"
+      ],
+      "bbox": {
+        "south": 38.65,
+        "west": -9.3,
+        "north": 40.4,
+        "east": -7.2
+      }
+    },
+    {
+      "id": "ic-lisboa-santa-apolonia-porto",
+      "name": "IC Lisboa Santa Apolonia - Porto Campanha",
+      "serviceType": "intercidades",
+      "allowedTrainIds": [
+        "cp5600-ic"
+      ],
+      "from": "Lisboa Santa Apolonia",
+      "to": "Porto Campanha",
+      "stops": [
+        "Lisboa Santa Apolonia",
+        "Entroncamento",
+        "Pombal",
+        "Coimbra-B",
+        "Aveiro",
+        "Vila Nova de Gaia-Devesas",
+        "Porto Campanha"
+      ],
+      "bbox": {
+        "south": 38.67,
+        "west": -9.3,
+        "north": 41.25,
+        "east": -8.4
+      }
+    },
+    {
+      "id": "ic-porto-campanha-faro",
+      "name": "IC Porto Campanha - Faro",
+      "serviceType": "intercidades",
+      "allowedTrainIds": [
+        "cp5600-ic"
+      ],
+      "from": "Porto Campanha",
+      "to": "Faro",
+      "stops": [
+        "Porto Campanha",
+        "Aveiro",
+        "Coimbra-B",
+        "Entroncamento",
+        "Pinhal Novo",
+        "Grandola",
+        "Tunes",
+        "Albufeira-Ferreiras",
+        "Faro"
+      ],
+      "bbox": {
+        "south": 36.95,
+        "west": -9.3,
+        "north": 41.25,
+        "east": -7.45
+      }
+    },
+    {
+      "id": "ic-porto-campanha-guarda",
+      "name": "IC Porto Campanha - Guarda",
+      "serviceType": "intercidades",
+      "allowedTrainIds": [
+        "cp5600-ic"
+      ],
+      "from": "Porto Campanha",
+      "to": "Guarda",
+      "stops": [
+        "Porto Campanha",
+        "Aveiro",
+        "Coimbra-B",
+        "Pampilhosa",
+        "Guarda"
+      ],
+      "bbox": {
+        "south": 40,
+        "west": -8.85,
+        "north": 41.25,
+        "east": -7.2
+      }
+    },
+    {
+      "id": "international-porto-vigo",
+      "name": "Internacional Porto Campanha - Vigo Guixar",
+      "serviceType": "international",
+      "allowedTrainIds": [
+        "celta-internacional"
+      ],
+      "from": "Porto Campanha",
+      "to": "Vigo Guixar",
+      "stops": [
+        "Porto Campanha",
+        "Nine",
+        "Viana do Castelo",
+        "Valenca",
+        "Vigo Guixar"
+      ],
+      "bbox": {
+        "south": 41.1,
+        "west": -8.9,
+        "north": 42.3,
+        "east": -8.35
+      }
+    },
+    {
+      "id": "regional-aveiro-s-vouga-espinho",
+      "name": "Regional Aveiro - S. Vouga - Espinho",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp0450"
+      ],
+      "from": "Aveiro",
+      "to": "Espinho",
+      "bbox": {
+        "south": 40.55,
+        "west": -8.75,
+        "north": 40.95,
+        "east": -8.35
+      }
+    },
+    {
+      "id": "regional-entroncamento-coimbra",
+      "name": "Regional Entroncamento - Coimbra-B",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp2200"
+      ],
+      "from": "Entroncamento",
+      "to": "Coimbra-B",
+      "bbox": {
+        "south": 39.4,
+        "west": -8.8,
+        "north": 40.3,
+        "east": -8.35
+      }
+    },
+    {
+      "id": "regional-entroncamento-tomar",
+      "name": "Regional Entroncamento - Tomar",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp2200"
+      ],
+      "from": "Entroncamento",
+      "to": "Tomar",
+      "stops": [
+        "Entroncamento",
+        "Lamarosa",
+        "Fatima",
+        "Tomar"
+      ],
+      "bbox": {
+        "south": 39.45,
+        "west": -8.55,
+        "north": 39.75,
+        "east": -8.2
+      }
+    },
+    {
+      "id": "regional-tomar-entroncamento",
+      "name": "Regional Tomar - Entroncamento",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp2200"
+      ],
+      "from": "Tomar",
+      "to": "Entroncamento",
+      "stops": [
+        "Tomar",
+        "Fatima",
+        "Lamarosa",
+        "Entroncamento"
+      ],
+      "bbox": {
+        "south": 39.45,
+        "west": -8.55,
+        "north": 39.75,
+        "east": -8.2
+      }
+    },
+    {
+      "id": "regional-aveiro-coimbra-b",
+      "name": "Regional Aveiro - Coimbra-B",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp2200"
+      ],
+      "from": "Aveiro",
+      "to": "Coimbra-B",
+      "stops": [
+        "Aveiro",
+        "Pampilhosa",
+        "Mealhada",
+        "Coimbra-B"
+      ],
+      "bbox": {
+        "south": 40.15,
+        "west": -8.75,
+        "north": 40.75,
+        "east": -8.25
+      }
+    },
+    {
+      "id": "regional-aveiro-ovar",
+      "name": "Regional Aveiro - Ovar",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp1400",
+        "cp2200"
+      ],
+      "from": "Aveiro",
+      "to": "Ovar",
+      "stops": [
+        "Aveiro",
+        "Cacia",
+        "Estarreja",
+        "Ovar"
+      ],
+      "bbox": {
+        "south": 40.55,
+        "west": -8.85,
+        "north": 40.95,
+        "east": -8.4
+      }
+    },
+    {
+      "id": "regional-ovar-aveiro",
+      "name": "Regional Ovar - Aveiro",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp1400",
+        "cp2200"
+      ],
+      "from": "Ovar",
+      "to": "Aveiro",
+      "stops": [
+        "Ovar",
+        "Estarreja",
+        "Cacia",
+        "Aveiro"
+      ],
+      "bbox": {
+        "south": 40.55,
+        "west": -8.85,
+        "north": 40.95,
+        "east": -8.4
+      }
+    },
+    {
+      "id": "regional-coimbra-b-aveiro",
+      "name": "Regional Coimbra-B - Aveiro",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp2200"
+      ],
+      "from": "Coimbra-B",
+      "to": "Aveiro",
+      "stops": [
+        "Coimbra-B",
+        "Mealhada",
+        "Pampilhosa",
+        "Aveiro"
+      ],
+      "bbox": {
+        "south": 40.15,
+        "west": -8.75,
+        "north": 40.75,
+        "east": -8.25
+      }
+    },
+    {
+      "id": "regional-coimbra-b-pampilhosa",
+      "name": "Regional Coimbra-B - Pampilhosa",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp2200"
+      ],
+      "from": "Coimbra-B",
+      "to": "Pampilhosa",
+      "stops": [
+        "Coimbra-B",
+        "Mealhada",
+        "Pampilhosa"
+      ],
+      "bbox": {
+        "south": 40.15,
+        "west": -8.7,
+        "north": 40.55,
+        "east": -8.3
+      }
+    },
+    {
+      "id": "regional-pampilhosa-coimbra-b",
+      "name": "Regional Pampilhosa - Coimbra-B",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp2200"
+      ],
+      "from": "Pampilhosa",
+      "to": "Coimbra-B",
+      "stops": [
+        "Pampilhosa",
+        "Mealhada",
+        "Coimbra-B"
+      ],
+      "bbox": {
+        "south": 40.15,
+        "west": -8.7,
+        "north": 40.55,
+        "east": -8.3
+      }
+    },
+    {
+      "id": "regional-coimbra-b-figueira-all",
+      "name": "Regional Coimbra-B - Figueira da Foz (paragens)",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp2200"
+      ],
+      "from": "Coimbra-B",
+      "to": "Figueira da Foz",
+      "stops": [
+        "Coimbra-B",
+        "Bencanta",
+        "Espadaneira",
+        "Alfarelos",
+        "Verride",
+        "Marinha das Ondas",
+        "Figueira da Foz"
+      ],
+      "bbox": {
+        "south": 40.05,
+        "west": -8.95,
+        "north": 40.3,
+        "east": -8.65
+      }
+    },
+    {
+      "id": "regional-figueira-coimbra-b-all",
+      "name": "Regional Figueira da Foz - Coimbra-B (paragens)",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp2200"
+      ],
+      "from": "Figueira da Foz",
+      "to": "Coimbra-B",
+      "stops": [
+        "Figueira da Foz",
+        "Marinha das Ondas",
+        "Verride",
+        "Alfarelos",
+        "Espadaneira",
+        "Bencanta",
+        "Coimbra-B"
+      ],
+      "bbox": {
+        "south": 40.05,
+        "west": -8.95,
+        "north": 40.3,
+        "east": -8.65
+      }
+    },
+    {
+      "id": "regional-lisboa-porto",
+      "name": "Regional Lisboa Santa Apolonia - Porto Campanha",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp2200"
+      ],
+      "from": "Lisboa Santa Apolonia",
+      "to": "Porto Campanha",
+      "bbox": {
+        "south": 38.65,
+        "west": -9.35,
+        "north": 41.25,
+        "east": -8.35
+      }
+    },
+    {
+      "id": "regional-lisboa-guarda",
+      "name": "Regional Lisboa Santa Apolonia - Guarda",
+      "serviceType": "regional",
+      "allowedTrainIds": [],
+      "from": "Lisboa Santa Apolonia",
+      "to": "Guarda",
+      "bbox": {
+        "south": 38.65,
+        "west": -9.35,
+        "north": 41,
+        "east": -7
+      }
+    },
+    {
+      "id": "regional-lisboa-covilha",
+      "name": "Regional Lisboa Santa Apolonia - Covilha",
+      "serviceType": "regional",
+      "allowedTrainIds": [],
+      "from": "Lisboa Santa Apolonia",
+      "to": "Covilha",
+      "bbox": {
+        "south": 38.65,
+        "west": -9.35,
+        "north": 40.4,
+        "east": -7.15
+      }
+    },
+    {
+      "id": "regional-lisboa-caldas-figueira",
+      "name": "Regional Lisboa Santa Apolonia - Caldas da Rainha - Figueira da Foz",
+      "serviceType": "regional",
+      "allowedTrainIds": [],
+      "from": "Lisboa Santa Apolonia",
+      "to": "Figueira da Foz",
+      "bbox": {
+        "south": 38.65,
+        "west": -9.35,
+        "north": 40.3,
+        "east": -8.7
+      }
+    },
+    {
+      "id": "urban-lisboa-sado",
+      "name": "Urbano Lisboa - Sado",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp2240"
+      ],
+      "from": "Barreiro",
+      "to": "Praias do Sado-A",
+      "bbox": {
+        "south": 38.45,
+        "west": -9.2,
+        "north": 38.7,
+        "east": -8.8
+      }
+    },
+    {
+      "id": "urban-porto-ermesinde",
+      "name": "Urbano Porto Sao Bento - Ermesinde",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp3400"
+      ],
+      "from": "Porto Sao Bento",
+      "to": "Ermesinde",
+      "bbox": {
+        "south": 41.1,
+        "west": -8.7,
+        "north": 41.25,
+        "east": -8.5
+      }
+    },
+    {
+      "id": "regional-porto-campanha-ermesinde-classico",
+      "name": "Regional Porto Campanha - Ermesinde (classico)",
+      "serviceType": "regional",
+      "allowedTrainIds": [
+        "cp1400"
+      ],
+      "from": "Porto Campanha",
+      "to": "Ermesinde",
+      "stops": [
+        "Porto Campanha",
+        "Contumil",
+        "Rio Tinto",
+        "Ermesinde"
+      ],
+      "bbox": {
+        "south": 41.1,
+        "west": -8.7,
+        "north": 41.25,
+        "east": -8.5
+      }
+    },
+    {
+      "id": "freight-contumil-leixoes",
+      "name": "Mercadorias Contumil - Leixoes",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "cp1400",
+        "captrain-euro4000"
+      ],
+      "from": "Contumil",
+      "to": "Leixoes",
+      "toCoords": [
+        41.185,
+        -8.701
+      ],
+      "stops": [
+        "Contumil",
+        "Leixoes"
+      ],
+      "bbox": {
+        "south": 41.13,
+        "west": -8.75,
+        "north": 41.25,
+        "east": -8.55
+      }
+    },
+    {
+      "id": "urban-ovar-leca-do-balio",
+      "name": "Urbano Ovar - Porto Sao Bento - Leca do Balio",
+      "serviceType": "urban",
+      "allowedTrainIds": [
+        "cp3400"
+      ],
+      "from": "Ovar",
+      "to": "Leca do Balio",
+      "bbox": {
+        "south": 40.8,
+        "west": -8.75,
+        "north": 41.3,
+        "east": -8.55
+      }
+    },
+    {
+      "id": "freight-aveiro-cacia-estarreja",
+      "name": "Mercadorias Aveiro - Estarreja (industrial)",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "cp1400"
+      ],
+      "from": "Aveiro",
+      "to": "Estarreja",
+      "stops": [
+        "Aveiro",
+        "Cacia",
+        "Estarreja"
+      ],
+      "bbox": {
+        "south": 40.55,
+        "west": -8.8,
+        "north": 40.75,
+        "east": -8.45
+      }
+    },
+    {
+      "id": "international-entroncamento-badajoz",
+      "name": "Raiano Entroncamento - Badajoz",
+      "serviceType": "international",
+      "allowedTrainIds": [],
+      "from": "Entroncamento",
+      "to": "Badajoz",
+      "bbox": {
+        "south": 38.85,
+        "west": -8.55,
+        "north": 39.55,
+        "east": -7
+      }
+    },
+    {
+      "id": "freight-sines-entroncamento",
+      "name": "Mercadorias Sines - Entroncamento",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "captrain-euro4000"
+      ],
+      "from": "Sines",
+      "fromCoords": [
+        37.956,
+        -8.869
+      ],
+      "to": "Entroncamento",
+      "via": [
+        "Poceirao"
+      ],
+      "stops": [
+        "Sines",
+        "Poceirao",
+        "Entroncamento"
+      ],
+      "bbox": {
+        "south": 37.8,
+        "west": -8.95,
+        "north": 39.6,
+        "east": -8.25
+      }
+    },
+    {
+      "id": "freight-setubal-poceirao",
+      "name": "Mercadorias Setubal - Poceirao (industria/logistica)",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "captrain-euro4000"
+      ],
+      "from": "Setubal",
+      "to": "Poceirao",
+      "stops": [
+        "Setubal",
+        "Poceirao"
+      ],
+      "bbox": {
+        "south": 38.4,
+        "west": -9.2,
+        "north": 38.75,
+        "east": -8.55
+      }
+    },
+    {
+      "id": "freight-aveiro-pampilhosa",
+      "name": "Mercadorias Aveiro - Pampilhosa",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "captrain-euro4000"
+      ],
+      "from": "Aveiro",
+      "to": "Pampilhosa",
+      "stops": [
+        "Aveiro",
+        "Pampilhosa"
+      ],
+      "bbox": {
+        "south": 40.45,
+        "west": -8.75,
+        "north": 40.75,
+        "east": -8.35
+      }
+    },
+    {
+      "id": "freight-porto-aveiro-leixoes",
+      "name": "Mercadorias Porto de Aveiro - Leixoes",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "captrain-euro4000"
+      ],
+      "from": "Porto de Aveiro",
+      "fromCoords": [
+        40.647,
+        -8.728
+      ],
+      "to": "Leixoes",
+      "toCoords": [
+        41.185,
+        -8.701
+      ],
+      "via": [
+        "Porto Campanha"
+      ],
+      "stops": [
+        "Aveiro",
+        "Porto Campanha",
+        "Leixoes"
+      ],
+      "bbox": {
+        "south": 40.55,
+        "west": -8.8,
+        "north": 41.3,
+        "east": -8.35
+      }
+    },
+    {
+      "id": "freight-porto-aveiro-contumil",
+      "name": "Mercadorias Porto de Aveiro - Contumil",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "cp1400",
+        "captrain-euro4000"
+      ],
+      "from": "Porto de Aveiro",
+      "fromCoords": [
+        40.647,
+        -8.728
+      ],
+      "to": "Contumil",
+      "stops": [
+        "Aveiro",
+        "Ovar",
+        "Porto Campanha",
+        "Contumil"
+      ],
+      "bbox": {
+        "south": 40.55,
+        "west": -8.8,
+        "north": 41.25,
+        "east": -8.35
+      }
+    },
+    {
+      "id": "freight-porto-aveiro-entroncamento",
+      "name": "Mercadorias Porto de Aveiro - Entroncamento",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "captrain-euro4000"
+      ],
+      "from": "Porto de Aveiro",
+      "fromCoords": [
+        40.647,
+        -8.728
+      ],
+      "to": "Entroncamento",
+      "via": [
+        "Pampilhosa"
+      ],
+      "stops": [
+        "Aveiro",
+        "Pampilhosa",
+        "Entroncamento"
+      ],
+      "bbox": {
+        "south": 39.35,
+        "west": -8.8,
+        "north": 40.75,
+        "east": -8.25
+      }
+    },
+    {
+      "id": "freight-porto-aveiro-poceirao",
+      "name": "Mercadorias Porto de Aveiro - Poceirao",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "captrain-euro4000"
+      ],
+      "from": "Porto de Aveiro",
+      "fromCoords": [
+        40.647,
+        -8.728
+      ],
+      "to": "Poceirao",
+      "via": [
+        "Pampilhosa",
+        "Entroncamento"
+      ],
+      "stops": [
+        "Aveiro",
+        "Pampilhosa",
+        "Entroncamento",
+        "Poceirao"
+      ],
+      "bbox": {
+        "south": 38.55,
+        "west": -8.8,
+        "north": 40.75,
+        "east": -8.2
+      }
+    },
+    {
+      "id": "freight-porto-aveiro-sines",
+      "name": "Mercadorias Porto de Aveiro - Sines",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "captrain-euro4000"
+      ],
+      "from": "Porto de Aveiro",
+      "fromCoords": [
+        40.647,
+        -8.728
+      ],
+      "to": "Sines",
+      "toCoords": [
+        37.956,
+        -8.869
+      ],
+      "via": [
+        "Pampilhosa",
+        "Entroncamento",
+        "Poceirao"
+      ],
+      "stops": [
+        "Aveiro",
+        "Pampilhosa",
+        "Entroncamento",
+        "Poceirao",
+        "Sines"
+      ],
+      "bbox": {
+        "south": 37.8,
+        "west": -8.95,
+        "north": 40.75,
+        "east": -8.2
+      }
+    },
+    {
+      "id": "freight-porto-aveiro-ovar-industrial",
+      "name": "Mercadorias Porto de Aveiro - Ovar (industrial)",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "cp1400"
+      ],
+      "from": "Porto de Aveiro",
+      "fromCoords": [
+        40.647,
+        -8.728
+      ],
+      "to": "Ovar",
+      "stops": [
+        "Aveiro",
+        "Cacia",
+        "Estarreja",
+        "Ovar"
+      ],
+      "bbox": {
+        "south": 40.55,
+        "west": -8.8,
+        "north": 40.95,
+        "east": -8.4
+      }
+    },
+    {
+      "id": "freight-aveiro-leixoes",
+      "name": "Mercadorias Aveiro - Leixoes",
+      "serviceType": "freight",
+      "allowedTrainIds": [
+        "captrain-euro4000"
+      ],
+      "from": "Aveiro",
+      "to": "Leixoes",
+      "toCoords": [
+        41.185,
+        -8.701
+      ],
+      "via": [
+        "Porto Campanha"
+      ],
+      "stops": [
+        "Aveiro",
+        "Porto Campanha",
+        "Leixoes"
+      ],
+      "bbox": {
+        "south": 40.55,
+        "west": -8.75,
+        "north": 41.3,
+        "east": -8.35
+      }
+    }
+  ]
+}
