@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { divIcon } from 'leaflet';
-import { CircleMarker, MapContainer, Marker, Polyline, TileLayer, useMap } from 'react-leaflet';
+import { CircleMarker, MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import trainCatalog from './data/trainCatalog.json';
 import trainCardFallbackBg from './assets/train-card-bg.svg';
@@ -51,6 +51,143 @@ const TRAIN_CARD_PHOTOS = {
   'alpha-pendular': alphaPendularPhoto,
   'cp5600-ic': cp5600Photo,
   'captrain-euro4000': captrainEuro4000Photo
+};
+const HISTORICAL_BASE_FACTS = [
+  'A 28 de outubro de 1856 partiu de Lisboa para o Carregado o primeiro comboio em Portugal.',
+  'A estacao de Santa Apolonia foi a primeira estacao ferroviaria portuguesa.',
+  'A Linha de Cascais foi pioneira na eletrificacao ferroviaria em Portugal, em 1926.',
+  'A Ponte D. Maria Pia, inaugurada em 1877, marcou a engenharia ferroviaria europeia.',
+  'A Linha do Douro foi aberta em 1875 e chegou a Barca d\'Alva em 1887.'
+];
+const HISTORICAL_SERVICE_FACTS = {
+  urban: [
+    'Os servicos urbanos cresceram para responder ao aumento pendular nas grandes areas metropolitanas.',
+    'A eletrificacao das linhas suburbanas acelerou a modernizacao da oferta de proximidade.',
+    'A evolucao da sinalizacao aumentou frequencia e regularidade nos trocos urbanos.',
+    'Interfaces como Campanha, Oriente e Rossio foram decisivas na integracao modal.',
+    'A exploracao suburbana tornou-se central na historia recente da CP.'
+  ],
+  regional: [
+    'Os regionais mantiveram a coesao territorial quando muitas ligacoes rodoviarias ainda eram limitadas.',
+    'Linhas regionais preservaram corredores historicos para passageiros e mercadorias.',
+    'A renovacao de estacoes secundarias foi essencial para manter servico local.',
+    'Muitos trocos regionais herdaram tracados ferroviarios do seculo XIX.',
+    'A continuidade dos regionais ajudou a manter atividade economica em cidades medias.'
+  ],
+  interregional: [
+    'Os InterRegionais nasceram para encurtar tempos sem perder cobertura de cidades medias.',
+    'A categoria InterRegional consolidou ligacoes entre polos fora dos principais eixos AP/IC.',
+    'Muitos servicos InterRegionais aproveitam infraestrutura historica modernizada.',
+    'A operacao InterRegional equilibra oferta de media distancia e custo operacional.',
+    'Paragens selecionadas em IR seguem uma logica historica de procura acumulada.'
+  ],
+  intercidades: [
+    'A marca Intercidades modernizou a media/longa distancia em Portugal no final do seculo XX.',
+    'Os eixos Lisboa-Porto e Lisboa-Algarve foram centrais na afirmacao dos IC.',
+    'A eletrificacao de corredores principais permitiu ganhar regularidade nos Intercidades.',
+    'A reorganizacao de horarios IC acompanhou a evolucao da procura nacional.',
+    'Os IC ajudaram a reduzir isolamento relativo de varias capitais de distrito.'
+  ],
+  alpha: [
+    'O Alpha Pendular simboliza a entrada de Portugal na alta performance ferroviaria comercial.',
+    'A melhoria progressiva da Linha do Norte foi chave para tempos competitivos do Alpha.',
+    'Servicos Alpha reforcaram a ligacao rapida entre os principais centros urbanos.',
+    'A introducao de material dedicado de longo curso elevou conforto e fiabilidade.',
+    'A marca AP consolidou um novo padrao de viagem ferroviaria em Portugal.'
+  ],
+  international: [
+    'As ligacoes internacionais retomam uma tradicao historica de atravessar fronteiras por ferrovia.',
+    'Os servicos transfronteiricos ibericos fortaleceram intercambio economico e cultural.',
+    'A cooperacao entre operadores de paises vizinhos marcou varias fases da historia ferroviaria.',
+    'Corredores internacionais exigiram harmonizacao tecnica e operacional ao longo do tempo.',
+    'A ligacao ao noroeste iberico manteve relevancia historica para mobilidade regional.'
+  ],
+  freight: [
+    'O transporte ferroviario de mercadorias foi decisivo para industria e portos portugueses.',
+    'Corredores de carga ligaram zonas industriais a terminais logisticos desde cedo.',
+    'A modernizacao de terminais intermodais renovou a relevancia historica da carga ferroviaria.',
+    'Ligacoes a Sines, Leixoes e Aveiro ganharam peso estrategico na rede de mercadorias.',
+    'A historia da ferrovia em Portugal tambem se escreve nos comboios de carga.'
+  ]
+};
+const HISTORICAL_TRAIN_FACTS = {
+  'alpha-pendular': [
+    'A familia Pendular introduziu inclinacao ativa no servico comercial em Portugal.',
+    'O material AP foi pensado para explorar corredores eletrificados de longa distancia.',
+    'A entrada do Pendular marcou uma nova fase de competitividade ferroviaria.',
+    'As composicoes AP consolidaram o servico premium de passageiros da CP.',
+    'A frota AP e referencia na historia recente do longo curso nacional.'
+  ],
+  'cp5600-ic': [
+    'A tracao eletrica moderna de longa distancia reforcou o papel dos Intercidades.',
+    'Locomotivas eletricas de nova geracao elevaram desempenho e fiabilidade da oferta IC.',
+    'Composicoes rebocadas por locomotiva mantiveram papel importante no longo curso.',
+    'A renovacao deste material acompanhou a evolucao da Linha do Norte e do Sul.',
+    'Este tipo de composicao atravessa varias decadas da historia recente da CP.'
+  ],
+  cp2240: [
+    'As unidades da serie 2240 ficaram associadas a uma fase de renovacao dos suburbanos de Lisboa.',
+    'A familia 2240 ajudou a estabilizar a oferta pendular em corredores de elevada procura.',
+    'A modernizacao deste material acompanhou a evolucao da rede eletrificada lisboeta.',
+    'A serie 2240 tornou-se uma presenca regular em servicos urbanos e suburbanos.',
+    'Este material representa a transicao para operacoes metropolitanas mais consistentes.'
+  ],
+  cp2300: [
+    'As series 2300/2400 marcaram varias decadas dos servicos urbanos na area de Lisboa.',
+    'Este material esteve ligado historicamente a corredores estruturantes como a Linha de Sintra.',
+    'A longevidade operacional da serie 2300/2400 mostra a sua importancia na oferta suburbana.',
+    'As unidades 2300/2400 atravessaram diferentes fases de modernizacao da infraestrutura.',
+    'A serie e uma referencia historica do transporte pendular lisboeta.'
+  ],
+  cp0450: [
+    'As automotoras diesel da serie 0450 ficaram ligadas a servicos regionais em linhas nao eletrificadas.',
+    'A serie 0450 respondeu a necessidades de mobilidade em corredores de menor densidade.',
+    'Este material ilustra a importancia historica da tracao diesel no interior do pais.',
+    'A operacao regional com 0450 ajudou a manter ligacoes territoriais fora dos grandes eixos.',
+    'A serie integra a fase de renovacao do parque regional diesel da CP.'
+  ],
+  cp2200: [
+    'As automotoras da serie 2200 reforcaram a oferta regional em trocos nao eletrificados.',
+    'A serie 2200 representa uma geracao de material focada em simplicidade e robustez operacional.',
+    'Este material teve papel relevante na continuidade de servicos locais e regionais.',
+    'A presenca da serie 2200 acompanhou a modernizacao gradual de varias linhas secundarias.',
+    'A historia recente dos regionais portugueses tambem passa pela serie 2200.'
+  ],
+  fertagus3500: [
+    'As unidades da serie 3500 marcaram a entrada da Fertagus no eixo da Ponte 25 de Abril.',
+    'Este material ficou associado ao crescimento da mobilidade suburbana entre as duas margens do Tejo.',
+    'A operacao com serie 3500 consolidou um modelo pendular de elevada regularidade.',
+    'As composicoes 3500 tornaram-se iconicas no corredor Setubal-Lisboa.',
+    'A serie integra a historia da concessao ferroviaria suburbana no eixo sul.'
+  ],
+  'celta-internacional': [
+    'O Celta Internacional representa a continuidade historica da ligacao Porto-Vigo.',
+    'A cooperacao CP-Renfe e um marco recorrente da mobilidade ferroviaria iberica.',
+    'Servicos internacionais no Minho ligam historicamente Galicia e Norte de Portugal.',
+    'A rota transfronteirica manteve relevancia turistica e economica ao longo do tempo.',
+    'A ligacao internacional moderna recupera uma tradicao antiga de viagem por ferrovia.'
+  ],
+  cp1400: [
+    'As locomotivas da serie 1400 representam uma fase classica da tracao diesel em Portugal.',
+    'A serie 1400 ficou ligada a servicos locais, regionais e manobras em diferentes epocas.',
+    'Este material testemunha a transicao entre a era do vapor e a dieselizacao plena.',
+    'A presenca historica da 1400 atravessou varias decadas de operacao ferroviaria.',
+    'A serie 1400 permanece uma referencia no imaginario ferroviario portugues.'
+  ],
+  'captrain-euro4000': [
+    'A Euro 4000 simboliza a modernizacao contemporanea da tracao diesel de mercadorias.',
+    'Este tipo de locomotiva reforcou a competitividade da carga ferroviaria em Portugal.',
+    'A operacao de mercadorias com material potente acompanha a evolucao dos corredores logisticos.',
+    'A Euro 4000 esta ligada a servicos de carga de longo alcance na Peninsula Iberica.',
+    'A presenca desta locomotiva marca uma nova fase historica no segmento freight.'
+  ],
+  cp3400: [
+    'As unidades da serie 3400 renovaram fortemente os suburbanos do Porto.',
+    'O material suburbano moderno permitiu cadencias mais estaveis na area metropolitana.',
+    'Frotas urbanas eletricas foram chave na evolucao recente dos servicos do Porto.',
+    'A serie 3400 tornou-se imagem habitual da operacao pendular no Norte.',
+    'A modernizacao deste parque aumentou conforto e eficiencia operacional.'
+  ]
 };
 
 function getActiveConsistCarCount(train, service) {
@@ -157,6 +294,20 @@ function stationNameVariants(value) {
   return Array.from(variants).filter(Boolean);
 }
 
+function serviceStationNames(service) {
+  if (!service) return [];
+  const names = [service.from, ...(Array.isArray(service.stops) ? service.stops : []), service.to].filter(Boolean);
+  const seen = new Set();
+  const result = [];
+  for (const name of names) {
+    const normalized = normalizeStationName(name);
+    if (!normalized || seen.has(normalized)) continue;
+    seen.add(normalized);
+    result.push(name);
+  }
+  return result;
+}
+
 function findBestStationMatch(stations, targetName) {
   if (!Array.isArray(stations) || !targetName) return null;
   const targets = stationNameVariants(targetName);
@@ -236,6 +387,26 @@ function filterStationsByService(stations, service, train, fromName, toName) {
     if (isLongDistance) return false;
     return allowedStopTypes.includes(station.stopType || 'station');
   });
+}
+
+function trimStationsToEndpoints(stations, fromName, toName) {
+  if (!Array.isArray(stations) || stations.length === 0) return [];
+  const matchEndpoint = (stationName, endpointName) => {
+    if (!endpointName) return false;
+    const stationNorm = normalizeStationName(stationName);
+    const endpointNorm = normalizeStationName(endpointName);
+    if (!stationNorm) return false;
+    if (stationNorm === endpointNorm) return true;
+    return areLikelySameStationByName(stationName, endpointName);
+  };
+
+  const fromIdx = stations.findIndex((station) => matchEndpoint(station.name, fromName));
+  const toIdx = stations.findIndex((station) => matchEndpoint(station.name, toName));
+  if (fromIdx < 0 || toIdx < 0) return stations;
+
+  const start = Math.min(fromIdx, toIdx);
+  const end = Math.max(fromIdx, toIdx);
+  return stations.slice(start, end + 1);
 }
 
 function areLikelySameStationByName(nameA, nameB) {
@@ -717,6 +888,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(true);
   const [menuStep, setMenuStep] = useState(1);
   const [isRouteLoading, setIsRouteLoading] = useState(false);
+  const [routeLoadingTipIndex, setRouteLoadingTipIndex] = useState(0);
   const [marqueeMode, setMarqueeMode] = useState(0);
   const [nextStationNeedsMarquee, setNextStationNeedsMarquee] = useState(false);
   const lastFrameRef = useRef(null);
@@ -735,6 +907,18 @@ function App() {
   const maxPowerNotch = selectedTrain?.powerNotches || MAX_POWER_NOTCH;
   const maxBrakeNotch = selectedTrain?.brakeNotches || MAX_BRAKE_NOTCH;
   const canStart = Boolean(selectedTrain && selectedService);
+  const loadingMessages = useMemo(() => {
+    const serviceFacts = HISTORICAL_SERVICE_FACTS[selectedService?.serviceType] || HISTORICAL_SERVICE_FACTS.regional;
+    const trainFacts = HISTORICAL_TRAIN_FACTS[selectedTrain?.id] || [
+      'A renovacao do material circulante foi decisiva na modernizacao do caminho de ferro em Portugal.',
+      'Cada geracao de comboios trouxe ganhos de seguranca, conforto e regularidade.',
+      'A especializacao de frotas por servico marcou a evolucao operacional das ultimas decadas.',
+      'Material eletrico e diesel coexistiram em diferentes fases da expansao da rede.',
+      'O operador ferroviario adaptou frotas a contextos urbanos, regionais e de longo curso.'
+    ];
+    const routeContext = `Rota em carga: ${selectedService?.from || 'Origem'} -> ${selectedService?.to || 'Destino'} (${direction === 'reverse' ? 'sentido inverso' : 'sentido principal'}).`;
+    return [routeContext, ...HISTORICAL_BASE_FACTS, ...serviceFacts, ...trainFacts];
+  }, [direction, selectedService, selectedTrain]);
 
   useEffect(() => {
     if (!compatibleServices.length) {
@@ -765,6 +949,17 @@ function App() {
   useEffect(() => {
     stationDwellRef.current = stationDwell;
   }, [stationDwell]);
+
+  useEffect(() => {
+    if (!isRouteLoading) {
+      setRouteLoadingTipIndex(0);
+      return undefined;
+    }
+    const timer = window.setInterval(() => {
+      setRouteLoadingTipIndex((current) => (current + 1) % loadingMessages.length);
+    }, 9000);
+    return () => window.clearInterval(timer);
+  }, [isRouteLoading, loadingMessages]);
 
   const onPowerSlider = (value) => {
     if (stationDwellRef.current) return;
@@ -1195,8 +1390,9 @@ function App() {
           fromName,
           toName
         );
+        const clippedStations = trimStationsToEndpoints(filteredStations, fromName, toName);
 
-        setRouteStations(filteredStations);
+        setRouteStations(clippedStations);
         setRouteSpeedLimits(segmentSpeedLimits);
         setLines([pathCoords]);
         localStorage.setItem(
@@ -1204,7 +1400,7 @@ function App() {
           JSON.stringify({
             timestamp: Date.now(),
             route: pathCoords,
-            stations: filteredStations,
+            stations: clippedStations,
             speedLimits: segmentSpeedLimits
           })
         );
@@ -1241,8 +1437,13 @@ function App() {
               fromName,
               toName
             );
+            const clippedCachedStations = trimStationsToEndpoints(
+              filteredCachedStations,
+              fromName,
+              toName
+            );
             setLines([cached.route]);
-            setRouteStations(filteredCachedStations);
+            setRouteStations(clippedCachedStations);
             setRouteSpeedLimits(Array.isArray(cached?.speedLimits) ? cached.speedLimits : []);
             setStatus(`Percurso ${routeLabel} carregado (cache local).`);
             if (isFresh) return;
@@ -1554,6 +1755,28 @@ function App() {
       .sort((a, b) => a.ahead - b.ahead);
     return ordered.map((item) => item.name).join(' • ');
   }, [routeStations, routeMetrics, traveled]);
+  const stationServicesByName = useMemo(() => {
+    if (!Array.isArray(routeStations) || routeStations.length === 0) return new Map();
+    const byStation = new Map();
+    for (const station of routeStations) {
+      const stationNorm = normalizeStationName(station.name);
+      if (!stationNorm) continue;
+      const matchingServices = [];
+      for (const service of services) {
+        const servedStationNames = serviceStationNames(service);
+        const hasMatch = servedStationNames.some(
+          (servedStation) => normalizeStationName(servedStation) === stationNorm
+        );
+        if (!hasMatch) continue;
+        matchingServices.push({
+          id: service.id,
+          label: service.name
+        });
+      }
+      byStation.set(station.name, matchingServices);
+    }
+    return byStation;
+  }, [routeStations, services]);
   const shouldBlinkNextStation = Boolean(nextStation && nextStation.distance <= 1500);
   const nextStationDistanceMeters = nextStation ? Math.max(0, Math.round(nextStation.distance)) : null;
   const nextStationDistanceLabel =
@@ -1568,6 +1791,10 @@ function App() {
         { value: 'reverse', label: `${selectedService.to} -> ${selectedService.from}` }
       ]
     : [];
+  const isGameplayVisible = Boolean(gameStarted && !menuOpen && !isRouteLoading && routeMetrics && routeMetrics.total > 0);
+  const showIntegratedLobby = !gameStarted || menuOpen;
+  const showIntegratedLoading = gameStarted && !menuOpen && isRouteLoading;
+  const showIntegratedStandby = gameStarted && !menuOpen && !isRouteLoading && !isGameplayVisible;
   const routeBounds = useMemo(() => {
     if (!Array.isArray(route) || route.length < 2) return null;
     let minLat = Infinity;
@@ -1631,6 +1858,13 @@ function App() {
     }, switchDelayMs);
     return () => window.clearTimeout(timeoutId);
   }, [marqueeMode, nextStation, nextStationNeedsMarquee, shouldBlinkNextStation]);
+
+  useEffect(() => {
+    if (!isGameplayVisible && showRouteMap) {
+      setShowRouteMap(false);
+    }
+  }, [isGameplayVisible, showRouteMap]);
+
   useEffect(() => {
     if (!useFallbackTiles) return undefined;
 
@@ -1665,54 +1899,55 @@ function App() {
   return (
     <main className="app">
       <section className="map-shell" ref={mapShellRef} onPointerDown={requestWakeLock}>
-        <MapContainer
-          center={center}
-          zoom={fixedZoom}
-          className="map"
-          zoomSnap={1}
-          zoomDelta={1}
-          zoomAnimation={false}
-          fadeAnimation={false}
-          zoomControl={false}
-          dragging={false}
-          touchZoom={false}
-          doubleClickZoom={false}
-          scrollWheelZoom={false}
-          boxZoom={false}
-          keyboard={false}
-        >
-          <FollowTrain position={leadTrainPosition || leadCarriagePosition} zoom={fixedZoom} />
-          <TileLayer
-            key={useFallbackTiles ? 'osm-fallback' : 'esri-primary'}
-            url={tileUrl}
-            attribution={tileAttribution}
-            updateWhenIdle
-            updateWhenZooming={false}
-            keepBuffer={6}
-            eventHandlers={{
-              tileerror: () => {
-                setUseFallbackTiles((current) => (current ? current : true));
-              }
-            }}
-          />
-          {couplerSegments.map((segment, index) => (
-            <Polyline
-              key={`coupler-${index}`}
-              positions={segment}
-              pathOptions={{ color: '#111827', weight: 2, opacity: 0.9 }}
+        {isGameplayVisible ? (
+          <MapContainer
+            center={center}
+            zoom={fixedZoom}
+            className="map"
+            zoomSnap={1}
+            zoomDelta={1}
+            zoomAnimation={false}
+            fadeAnimation={false}
+            zoomControl={false}
+            dragging={false}
+            touchZoom={false}
+            doubleClickZoom={false}
+            scrollWheelZoom={false}
+            boxZoom={false}
+            keyboard={false}
+          >
+            <FollowTrain position={leadTrainPosition || leadCarriagePosition} zoom={fixedZoom} />
+            <TileLayer
+              key={useFallbackTiles ? 'osm-fallback' : 'esri-primary'}
+              url={tileUrl}
+              attribution={tileAttribution}
+              updateWhenIdle
+              updateWhenZooming={false}
+              keepBuffer={6}
+              eventHandlers={{
+                tileerror: () => {
+                  setUseFallbackTiles((current) => (current ? current : true));
+                }
+              }}
             />
-          ))}
-          {carriageStates.map((state, index) => (
-            <Marker key={`carriage-${index}`} position={state.position} icon={trainIcons[index]} />
-          ))}
-        </MapContainer>
-        {menuOpen ? (
-          <div className="start-menu-overlay" onClick={stopEvent} onMouseDown={stopEvent}>
-            <section className="start-menu" onPointerDown={stopEvent}>
+            {couplerSegments.map((segment, index) => (
+              <Polyline
+                key={`coupler-${index}`}
+                positions={segment}
+                pathOptions={{ color: '#111827', weight: 2, opacity: 0.9 }}
+              />
+            ))}
+            {carriageStates.map((state, index) => (
+              <Marker key={`carriage-${index}`} position={state.position} icon={trainIcons[index]} />
+            ))}
+          </MapContainer>
+        ) : null}
+        {showIntegratedLobby ? (
+          <section className="pregame-screen" onPointerDown={stopEvent} onMouseDown={stopEvent}>
+            <div className="start-menu">
               <div className="start-menu-head">
                 <div>
-                  <h1>TrainMaps</h1>
-                  <p>Configura a viagem em 3 passos e entra no modo de condução.</p>
+                  <h1>Train Maps</h1>
                 </div>
                 <button type="button" className="menu-cancel-btn" onClick={toggleFullscreen}>
                   {isFullscreen ? 'Sair Fullscreen' : 'Entrar Fullscreen'}
@@ -1831,19 +2066,37 @@ function App() {
                   </button>
                 ) : null}
               </div>
-            </section>
-          </div>
+            </div>
+          </section>
         ) : null}
-        {isRouteLoading ? (
-          <div className="route-loading-overlay" aria-live="polite" aria-busy="true">
+        {showIntegratedLoading ? (
+          <section className="loading-screen" aria-live="polite" aria-busy="true">
             <div className="route-loading-card">
-              <span className="route-loading-spinner" />
-              <strong>A calcular percurso</strong>
+              <div className="route-loading-header">
+                <span className="route-loading-spinner" />
+                <strong>A calcular percurso</strong>
+              </div>
+              <p key={routeLoadingTipIndex} className="route-loading-tip">
+                {loadingMessages[routeLoadingTipIndex]}
+              </p>
               <small>{status}</small>
             </div>
-          </div>
+          </section>
         ) : null}
-        {showRouteMap ? (
+        {showIntegratedStandby ? (
+          <section className="loading-screen" aria-live="polite">
+            <div className="route-loading-card">
+              <div className="route-loading-header">
+                <strong>Pronto para nova configuração</strong>
+              </div>
+              <p className="route-loading-tip">{status}</p>
+              <button type="button" className="menu-enter-btn" onClick={() => setMenuOpen(true)}>
+                Abrir menu
+              </button>
+            </div>
+          </section>
+        ) : null}
+        {isGameplayVisible && showRouteMap ? (
           <div className="line-map-overlay" onPointerDown={stopEvent} onMouseDown={stopEvent}>
             <div className="line-map-header">
               <strong>{selectedService ? selectedService.name : 'Mapa da Linha'}</strong>
@@ -1875,6 +2128,7 @@ function App() {
                 {routeStations.map((station) => {
                   const stationPoint = getPositionAtDistance(route, routeMetrics, station.distanceOnPath);
                   if (!stationPoint) return null;
+                  const stationServices = stationServicesByName.get(station.name) || [];
                   return (
                     <CircleMarker
                       key={`line-map-station-${station.name}`}
@@ -1886,7 +2140,24 @@ function App() {
                         fillColor: passedStations.has(station.name) ? '#22c55e' : '#f8fafc',
                         fillOpacity: 1
                       }}
-                    />
+                    >
+                      <Popup>
+                        <div className="station-popup">
+                          <strong>{station.name}</strong>
+                          {stationServices.length > 0 ? (
+                            <div className="station-popup-services">
+                              {stationServices.map((service) => (
+                                <span key={`${station.name}-popup-${service.id}`} className="station-popup-chip">
+                                  {service.label}
+                                </span>
+                              ))}
+                            </div>
+                          ) : (
+                            <small>Sem serviços associados.</small>
+                          )}
+                        </div>
+                      </Popup>
+                    </CircleMarker>
                   );
                 })}
                 {leadCarriagePosition ? (
@@ -1906,6 +2177,8 @@ function App() {
           </div>
         ) : null}
 
+        {isGameplayVisible ? (
+        <>
         <header className="hud">
           <div className="hud-bar" aria-live="polite">
             <span className="hud-pill speed hud-pill-speed">{Math.round(speed)} km/h</span>
@@ -1980,8 +2253,7 @@ function App() {
             {nextStation && marqueeMode === 0 ? <span className="hud-pill hud-distance">{nextStationDistanceLabel}</span> : null}
           </div>
 
-          <div className="progress-track hud-progress" aria-hidden="true">
-            <div className="progress-fill" style={{ width: `${progressPct}%` }} />
+          <div className="hud-progress" aria-hidden="true">
             <div className="progress-cursor" style={{ left: `${progressPct}%` }} />
             <div className="progress-stations">
               {routeStations.map((station) => {
@@ -2067,6 +2339,8 @@ function App() {
           <p className="status-banner" aria-label="Controlos de teclado no desktop">
             Desktop: Q/↑ tração+, A/← tração-, W/↓ freio+, S/→ freio-, Espaço neutro
           </p>
+        ) : null}
+        </>
         ) : null}
       </section>
     </main>

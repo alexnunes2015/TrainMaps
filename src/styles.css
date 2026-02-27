@@ -209,10 +209,68 @@ body {
   color: #dbeafe;
 }
 
+.station-item-name {
+  display: block;
+  font-weight: 600;
+}
+
+.station-service-lines {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.station-service-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.64rem;
+  line-height: 1.2;
+  color: #dbeafe;
+  background: rgba(8, 47, 73, 0.52);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
 .station-item.passed {
   background: rgba(34, 197, 94, 0.18);
   border-color: rgba(74, 222, 128, 0.55);
   color: #bbf7d0;
+}
+
+.station-item.passed .station-service-chip {
+  color: #dcfce7;
+  background: rgba(22, 101, 52, 0.35);
+  border-color: rgba(134, 239, 172, 0.45);
+}
+
+.station-popup {
+  min-width: 180px;
+}
+
+.station-popup strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #0f172a;
+}
+
+.station-popup-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.station-popup-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.14rem 0.5rem;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: #0f172a;
+  background: #e2e8f0;
+  border: 1px solid #94a3b8;
 }
 
 .drive-controls {
@@ -686,7 +744,8 @@ body {
 
 .hud-progress {
   margin-top: 0.18rem;
-  height: 4px;
+  position: relative;
+  height: 8px;
   overflow: visible;
 }
 
@@ -853,18 +912,34 @@ body {
 
 }
 
-.start-menu-overlay {
+.pregame-screen,
+.loading-screen {
   position: absolute;
   inset: 0;
   z-index: 940;
   display: grid;
   place-items: center;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-  pointer-events: auto;
-  background: rgba(2, 6, 23, 0.65);
-  backdrop-filter: blur(8px);
+  padding: 0.8rem;
+  overflow: auto;
+}
+
+.pregame-screen {
+  background:
+    linear-gradient(180deg, rgba(2, 6, 23, 0.45), rgba(2, 6, 23, 0.78)),
+    url('./assets/lobby-bg.svg'),
+    radial-gradient(circle at 20% 15%, rgba(45, 212, 191, 0.15), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.18), transparent 42%),
+    rgba(2, 6, 23, 0.72);
+  background-size: cover, cover, auto, auto, auto;
+  background-position: center, center, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+}
+
+.loading-screen {
+  background:
+    radial-gradient(circle at 20% 18%, rgba(34, 197, 94, 0.08), transparent 36%),
+    radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.12), transparent 42%),
+    rgba(2, 6, 23, 0.78);
 }
 
 .line-map-overlay {
@@ -913,36 +988,46 @@ body {
   background: #0b1220;
 }
 
-.route-loading-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 980;
-  display: grid;
-  place-items: center;
-  background: rgba(2, 6, 23, 0.78);
-  backdrop-filter: blur(6px);
-}
-
 .route-loading-card {
-  min-width: min(92vw, 360px);
+  min-width: min(92vw, 420px);
   border-radius: 14px;
   border: 1px solid rgba(125, 211, 252, 0.45);
-  background: rgba(15, 23, 42, 0.92);
-  padding: 0.9rem 1rem;
+  background:
+    linear-gradient(145deg, rgba(8, 47, 73, 0.52), rgba(15, 23, 42, 0.92)),
+    rgba(15, 23, 42, 0.92);
+  padding: 1rem 1.05rem;
   display: grid;
-  place-items: center;
-  gap: 0.36rem;
-  text-align: center;
+  gap: 0.56rem;
+  text-align: left;
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.5), inset 0 0 0 1px rgba(186, 230, 253, 0.08);
+}
+
+.route-loading-header {
+  display: flex;
+  align-items: center;
+  gap: 0.56rem;
 }
 
 .route-loading-card strong {
   color: #e2e8f0;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
+  letter-spacing: 0.03em;
 }
 
 .route-loading-card small {
-  color: #93c5fd;
-  font-size: 0.72rem;
+  color: #7dd3fc;
+  font-size: 0.71rem;
+  opacity: 0.92;
+}
+
+.route-loading-tip {
+  margin: 0;
+  color: #ccfbf1;
+  font-size: 0.77rem;
+  line-height: 1.45;
+  border-left: 2px solid rgba(45, 212, 191, 0.7);
+  padding-left: 0.5rem;
+  animation: route-tip-in 220ms ease-out;
 }
 
 .route-loading-spinner {
@@ -957,6 +1042,17 @@ body {
 @keyframes route-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes route-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -1199,13 +1295,13 @@ body {
 }
 
 @media (max-width: 768px) {
-  .start-menu-overlay {
-    place-items: start stretch;
+  .pregame-screen,
+  .loading-screen {
     padding:
-      max(0.3rem, env(safe-area-inset-top))
-      max(0.3rem, env(safe-area-inset-right))
-      max(0.3rem, env(safe-area-inset-bottom))
-      max(0.3rem, env(safe-area-inset-left));
+      max(0.35rem, env(safe-area-inset-top))
+      0.35rem
+      max(0.35rem, env(safe-area-inset-bottom))
+      0.35rem;
   }
 
   .start-menu {
@@ -1216,6 +1312,11 @@ body {
     padding-bottom: calc(0.56rem + env(safe-area-inset-bottom));
     gap: 0.48rem;
     margin: 0;
+  }
+
+  .route-loading-card {
+    min-width: 0;
+    width: 100%;
   }
 
   .start-menu-head {
@@ -1359,7 +1460,6 @@ body::after {
 .progress-fill {
   position: relative;
   background: linear-gradient(90deg, #2dd4bf 0%, #38bdf8 52%, #f97316 100%);
-  transition: width 180ms linear;
   will-change: width;
 }
 
@@ -1368,7 +1468,6 @@ body::after {
   position: absolute;
   inset: 0;
   background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.34) 50%, transparent 80%);
-  animation: progress-sheen 2.6s linear infinite;
 }
 
 .station-panel {
@@ -1489,17 +1588,6 @@ body::after {
 }
 
 /* Lobby pass 2 */
-.start-menu-overlay {
-  background:
-    linear-gradient(180deg, rgba(2, 6, 23, 0.45), rgba(2, 6, 23, 0.78)),
-    url('./assets/lobby-bg.svg'),
-    radial-gradient(circle at 20% 15%, rgba(45, 212, 191, 0.15), transparent 40%),
-    radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.18), transparent 42%),
-    rgba(2, 6, 23, 0.72);
-  background-size: cover, cover, auto, auto, auto;
-  background-position: center, center, 0 0, 0 0, 0 0;
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-}
 
 .start-menu {
   position: relative;
@@ -1628,6 +1716,47 @@ body::after {
 
   .menu-card {
     min-height: 82px;
+  }
+}
+
+/* Integrated full-screen UX (no window/card look) */
+.pregame-screen .start-menu {
+  width: min(1240px, 100%);
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 1.6rem);
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.pregame-screen .start-menu::before {
+  display: none;
+}
+
+.loading-screen .route-loading-card {
+  width: min(960px, 100%);
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 1rem;
+}
+
+@media (max-width: 768px) {
+  .pregame-screen .start-menu,
+  .loading-screen .route-loading-card {
+    padding: 0.56rem;
+  }
+
+  .pregame-screen .start-menu {
+    width: 100%;
+    max-height: none;
   }
 }
 

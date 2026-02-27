@@ -593,7 +593,6 @@
       "name": "Urbano Sintra - Lisboa Rossio",
       "serviceType": "urban",
       "allowedTrainIds": [
-        "cp2240",
         "cp2300"
       ],
       "consistCarriageCount": 6,
@@ -611,12 +610,15 @@
       "name": "Urbano Sintra - Lisboa Oriente",
       "serviceType": "urban",
       "allowedTrainIds": [
-        "cp2240",
         "cp2300"
       ],
       "consistCarriageCount": 6,
       "from": "Sintra",
       "to": "Lisboa Oriente",
+      "via": [
+        "Lisboa Entrecampos",
+        "Roma-Areeiro"
+      ],
       "bbox": {
         "south": 38.7,
         "west": -9.45,

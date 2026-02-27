@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'pt.trainmaps.app',
-  appName: 'TrainMaps',
+  appName: 'Train Maps',
   webDir: 'dist',
   server: {
     cleartext: false,

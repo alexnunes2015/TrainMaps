@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">TrainMaps</string>
-    <string name="title_activity_main">TrainMaps</string>
+    <string name="app_name">Train Maps</string>
+    <string name="title_activity_main">Train Maps</string>
     <string name="package_name">pt.trainmaps.app</string>
     <string name="custom_url_scheme">pt.trainmaps.app</string>
 </resources>

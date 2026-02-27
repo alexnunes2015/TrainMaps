@@ -1,4 +1,4 @@
-# TrainMaps Porto-Aveiro
+# Train Maps Porto-Aveiro
 
 Projeto React + Leaflet que mostra apenas linhas de comboio (dados OpenStreetMap via Overpass API) na região entre Porto e Aveiro.
 
